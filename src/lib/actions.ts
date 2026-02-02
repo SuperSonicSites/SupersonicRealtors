@@ -83,3 +83,26 @@ export async function setAdminRole(userId: string) {
   if (error) throw new Error(error.message);
   return { ok: true };
 }
+
+export async function sendMagicLink(input: FormData) {
+  const email = input.get("email");
+  if (typeof email !== "string" || !email) {
+    return { ok: false, message: "Email is required" };
+  }
+
+  const supabase = createServerSupabase();
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const redirectTo = `${origin}/auth/callback`;
+
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: {
+      emailRedirectTo: redirectTo,
+    },
+  });
+
+  if (error) {
+    return { ok: false, message: error.message };
+  }
+  return { ok: true, message: "Check your email for the magic link." };
+}
