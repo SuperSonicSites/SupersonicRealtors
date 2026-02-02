@@ -73,10 +73,12 @@ A single source of truth for project status. Every task below must be explicitly
 - [x] Bootstrap admin role on first login (env whitelist).
 
 ### 4.4 Onboarding Flow (SaaS-style)
-- [ ] Onboarding page(s) + flow gating after login.
-- [ ] Fields: name, brokerage name, logo upload, avatar upload.
-- [ ] Upload assets to Supabase Storage.
-- [ ] Save profile using `saveOnboarding` action.
+- [x] Onboarding page + flow (route: /onboarding).
+- [x] Fields: name, brokerage name, logo upload.
+- [x] Upload logo to Supabase Storage.
+- [x] Save profile using `saveOnboarding` action.
+- [ ] Optional avatar capture (not in DB schema) — pending decision.
+- [ ] Gating/redirect into onboarding for first-time users — pending.
 
 ### 4.5 Client Dashboard
 - [ ] Fetch listings (per-user) via server data fetcher.
@@ -136,3 +138,4 @@ A single source of truth for project status. Every task below must be explicitly
 ## 7) Change Log
 - 2026-02-02: Created project management file; captured current scope and task list.
 - 2026-02-02: Wired auth flow (magic link, callback, middleware), admin bootstrap, and protected routing.
+- 2026-02-02: Added onboarding page with Supabase logo upload + profile save.
