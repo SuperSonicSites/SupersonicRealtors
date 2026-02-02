@@ -32,10 +32,12 @@ CREATE TABLE public.listings (
 
   -- Client Inputs
   address TEXT NOT NULL,
-  listing_url TEXT,     -- Original Realtor.ca link
+  listing_url TEXT,     -- Realtor.ca listing link (required by form)
   budget TEXT,          -- Text field to allow "$50 (Starter)" formats
   target_cities TEXT,   -- Simple text string or CSV
-  description TEXT,
+  ad_type TEXT,         -- 'photo' | 'video'
+  realtor_report_url TEXT, -- Realtor.ca report link
+  description TEXT,     -- Comments / extra info
   photo_paths TEXT[],   -- Array of paths in 'supersonicrealtors' bucket
 
   -- Workflow
